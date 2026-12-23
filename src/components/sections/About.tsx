@@ -1,11 +1,9 @@
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import OrbitTech from "@/components/OrbitTech";
+import Capabilities from "@/components/Capabilities";
 import Stats from "@/components/Stats";
-import { techIcons } from "@/components/techIcons";
 import { site } from "@/data/site";
-import { skillCategories } from "@/data/skills";
-import { experience, education } from "@/data/experience";
+import { experience } from "@/data/experience";
 
 function SubLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -45,82 +43,78 @@ export default function About() {
         <Stats stats={site.stats} />
       </Reveal>
 
-      <Reveal selector="[data-reveal]" stagger={0.08}>
+      <Reveal>
         <SubLabel>Capabilities</SubLabel>
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div data-reveal className="lg:col-span-5">
-            <OrbitTech />
-          </div>
-          <div className="space-y-7 lg:col-span-7">
-            {skillCategories.map(({ category, items }) => (
-              <div key={category} data-reveal>
-                <h4 className="mb-3 text-eyebrow font-medium uppercase tracking-widest text-muted">
-                  {category}
-                </h4>
-                <ul className="flex flex-wrap gap-2">
-                  {items.map((item) => {
-                    const tech = techIcons[item];
-                    return (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 rounded-full border border-hairline bg-paper-raised px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-accent-base hover:bg-surface"
-                      >
-                        {tech && <tech.Icon size={14} color={tech.color} />}
-                        {item}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Capabilities />
       </Reveal>
 
       <Reveal selector="[data-reveal]" stagger={0.1}>
         <SubLabel>Experience</SubLabel>
-        <ol>
+        <ol className="border-t border-hairline">
           {experience.map((entry) => (
             <li
-              key={entry.org}
+              key={`${entry.org}-${entry.period}`}
               data-reveal
-              className="grid gap-2 border-b border-hairline py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+              className="grid gap-3 border-b border-hairline py-8 sm:grid-cols-12 sm:gap-8"
             >
-              <p className="text-sm tabular-nums text-accent sm:col-span-4">
-                {entry.period}
-              </p>
-              <div className="sm:col-span-8">
-                <h4 className="font-display text-lg">
-                  {entry.role} — {entry.org}
-                </h4>
+              <div className="sm:col-span-4">
+                <p
+                  className={`flex items-center gap-2.5 text-sm tabular-nums ${
+                    entry.current ? "font-medium text-ink" : "text-muted"
+                  }`}
+                >
+                  {entry.current && (
+                    <span
+                      aria-hidden
+                      className="size-2 shrink-0 rounded-full bg-accent-base"
+                    />
+                  )}
+                  {entry.period}
+                </p>
                 {entry.orgNote && (
-                  <p className="mt-0.5 text-sm text-muted">{entry.orgNote}</p>
+                  <p className="mt-1 text-sm text-muted">{entry.orgNote}</p>
                 )}
+              </div>
+              <div className="sm:col-span-8">
+                <h4 className="font-display text-title">
+                  {entry.href ? (
+                    <a
+                      href={entry.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-accent"
+                    >
+                      {entry.org}{" "}
+                      <span aria-hidden className="text-base text-muted">
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    entry.org
+                  )}
+                </h4>
+                <p className="mt-1 text-sm font-medium">{entry.role}</p>
                 <p className="mt-3 leading-relaxed text-muted">{entry.summary}</p>
-                <p className="mt-3 text-sm text-muted">
+                {entry.highlights && entry.highlights.length > 0 && (
+                  <ul className="mt-4 space-y-2 text-muted">
+                    {entry.highlights.map((item) => (
+                      <li key={item} className="flex gap-3 leading-relaxed">
+                        <span
+                          aria-hidden
+                          className="mt-[0.8em] h-px w-3 shrink-0 bg-accent-base"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="mt-4 text-sm text-muted">
                   {entry.stack.join(" · ")}
                 </p>
               </div>
             </li>
           ))}
         </ol>
-      </Reveal>
-
-      <Reveal>
-        <SubLabel>Education</SubLabel>
-        <div className="grid gap-2 border-b border-hairline py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
-          <p className="text-sm tabular-nums text-accent sm:col-span-4">
-            {education.period}
-          </p>
-          <div className="sm:col-span-8">
-            <h4 className="font-display text-lg">{education.degree}</h4>
-            <p className="mt-1 text-sm text-muted">{education.school}</p>
-            <p className="mt-0.5 text-sm text-muted">{education.location}</p>
-            <p className="mt-4 text-sm text-muted">
-              {education.highlights.join(" · ")}
-            </p>
-          </div>
-        </div>
       </Reveal>
     </section>
   );

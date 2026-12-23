@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FiMail,
   FiLinkedin,
@@ -33,14 +33,22 @@ const CHANNELS = [
   },
 ];
 
+/** How long the button says "Copied" */
+const COPIED_MS = 5000;
+
+const [emailName, emailDomain] = site.email.split("@");
+
 export default function ContactChannels() {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
     } catch {
       // Clipboard unavailable — mailto link below still works
     }
@@ -48,32 +56,39 @@ export default function ContactChannels() {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-paper shadow-xl shadow-ink/5">
-      {/* Email row with copy action */}
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b border-hairline px-5 py-4">
+      {/* Same shape as the rows below: label over value. The address takes the
+          full width under the label, so it fits next to the copy button. */}
+      <div className="flex items-center gap-4 border-b border-hairline px-5 py-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink">
           <FiMail size={17} />
         </span>
-        <p className="text-sm font-semibold">Email</p>
-        <button
-          type="button"
-          onClick={copyEmail}
-          aria-label={copied ? "Email copied" : "Copy email address"}
-          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold transition-all ${
-            copied
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-              : "bg-ink text-paper hover:opacity-80"
-          }`}
-        >
-          {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
-        {/* Own row so the full address stays readable on narrow screens */}
-        <a
-          href={`mailto:${site.email}`}
-          className="col-span-full py-2 text-xs text-muted transition-colors [overflow-wrap:anywhere] hover:text-accent sm:col-start-2 sm:text-[13px]"
-        >
-          {site.email}
-        </a>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-sm font-semibold">Email</p>
+            {/* The ::before makes the tap area larger than the text */}
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label="Copy email address"
+              className={`relative flex shrink-0 items-center gap-1.5 text-sm font-medium transition-opacity before:absolute before:-inset-x-3 before:-bottom-1.5 before:-top-4 ${
+                copied ? "" : "hover:opacity-60"
+              }`}
+            >
+              {copied ? <FiCheck size={15} /> : <FiCopy size={15} />}
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <a
+            href={`mailto:${site.email}`}
+            className="block text-sm text-muted transition-colors hover:text-ink"
+          >
+            {emailName}
+            <wbr />@{emailDomain}
+          </a>
+          <span role="status" className="sr-only">
+            {copied ? "Email address copied" : ""}
+          </span>
+        </div>
       </div>
 
       {CHANNELS.map(({ label, value, href, Icon }, i) => (

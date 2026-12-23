@@ -5,13 +5,13 @@ import ProjectHeader from "@/components/project/ProjectHeader";
 import ProjectFigure from "@/components/project/ProjectFigure";
 import ProjectPagination from "@/components/project/ProjectPagination";
 import Reveal from "@/components/Reveal";
-import { featuredProjects, getProject } from "@/data/projects";
+import { caseStudyProjects, getProject } from "@/data/projects";
 import { site } from "@/data/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return featuredProjects.map((p) => ({ slug: p.slug }));
+  return caseStudyProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -41,7 +41,7 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const project = getProject((await params).slug);
-  if (!project || !project.featured || !project.caseStudy) notFound();
+  if (!project?.caseStudy) notFound();
 
   const images = [
     ...(project.cover ? [project.cover] : []),

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Xerxes Lompon",
   },
   description:
-    "Full-stack engineer specializing in React, Next.js, Laravel, and AI/ML. Built healthcare systems, publication platforms, and ML models. Based in Philippines.",
+    "Full-stack software engineer in the Philippines. I work on YAHSHUA One Payroll, and have built nutrition, clinic, and publishing platforms with Next.js, NestJS, Django, and Laravel.",
   keywords: [
     "Software Engineer",
     "Full-Stack Developer",
@@ -61,13 +61,13 @@ export const metadata: Metadata = {
     siteName: "Xerxes Lompon Portfolio",
     title: "Xerxes Lompon - Software Engineer/Developer",
     description:
-      "Software engineer with healthcare, ML, and cloud deployment experience. Building scalable systems with React, Next.js, Laravel, and AI/ML.",
+      "Full-stack software engineer building payroll, health, and publishing products with Next.js, NestJS, Django, and Laravel.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Xerxes Lompon - Full-Stack Developer",
     description:
-      "Full-stack engineer | React, Next.js, Laravel, AI/ML | Building production systems",
+      "Full-stack software engineer building payroll, health, and publishing products.",
   },
   robots: {
     index: true,
@@ -101,7 +101,7 @@ export default function RootLayout({
               email: site.email,
               jobTitle: site.role,
               description:
-                "Software engineer specializing in React, Next.js, Laravel, and AI/ML",
+                "Full-stack software engineer building payroll, health, and publishing products",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Cagayan de Oro City",

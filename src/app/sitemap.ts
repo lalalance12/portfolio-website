@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { featuredProjects } from "@/data/projects";
+import { caseStudyProjects } from "@/data/projects";
 import { site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...featuredProjects.map((project) => ({
+    ...caseStudyProjects.map((project) => ({
       url: `${site.url}/projects/${project.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
