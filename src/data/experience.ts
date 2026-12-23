@@ -23,8 +23,9 @@ export const experience: ExperienceEntry[] = [
     summary:
       "I work on YAHSHUA One Payroll and its host app, which handles sign-in, companies, and billing.",
     highlights: [
-      "Built geofenced attendance, so clock-ins can be checked against a work location",
+      "Built geotagging and geofencing, so clock-ins can be checked against a work location",
       "Extended the approval engine for leave, overtime, holiday work, and daily logs",
+      "Repaired the Resend email webhooks in both apps",
       "Handle payroll deployments with Jenkins",
       "Fix production bugs in both the current platform and the older payroll system",
     ],
@@ -40,6 +41,7 @@ export const experience: ExperienceEntry[] = [
       "I was part of the team that launched an online nutrition consultation platform for clients and registered nutritionist-dietitians.",
     highlights: [
       "Built the food diary that RNDs use to follow their clients' daily intake",
+      "Helped integrate the payment system, from fee updates to subscription pauses",
       "Connected consultation bookings to Google Meet",
       "Built the RND application flow, from document upload to emailed invitation",
     ],
