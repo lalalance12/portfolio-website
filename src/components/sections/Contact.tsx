@@ -9,7 +9,7 @@ export default function Contact() {
       <SectionHeading index="03" label="Contact" />
 
       <Reveal grow>
-        <div className="rounded-3xl border border-hairline bg-paper-raised p-8 sm:p-12 md:p-16">
+        <div className="rounded-3xl border border-hairline bg-paper-raised p-5 sm:p-12 md:p-16">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
             <div>
               <p className="flex w-fit items-center gap-2.5 rounded-full bg-emerald-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
@@ -19,7 +19,7 @@ export default function Contact() {
                 </span>
                 {site.availability}
               </p>
-              <h3 className="mt-8 font-display text-display font-medium">
+              <h3 className="mt-8 font-display text-display font-medium lg:text-[5rem]">
                 Let&apos;s build
                 <br />
                 <span className="text-fire-bright -mb-[0.2em] inline-block pb-[0.2em] italic">

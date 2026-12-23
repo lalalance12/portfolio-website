@@ -1,6 +1,9 @@
 export type ProjectImage = {
   src: string;
   caption: string;
+  /** Intrinsic pixel size, so the layout reserves the right space */
+  width: number;
+  height: number;
 };
 
 export type CaseStudySection = {
@@ -62,19 +65,27 @@ export const projects: Project[] = [
     cover: {
       src: "/projects/likAI/likai-intro.png",
       caption: "LikAI platform overview",
+      width: 1607,
+      height: 832,
     },
     images: [
       {
         src: "/projects/likAI/likai-chatbot.png",
         caption: "AI chatbot — farmer assistance interface",
+        width: 1337,
+        height: 785,
       },
       {
         src: "/projects/likAI/likai-farm-assessment.png",
         caption: "Farm assessment — compliance evaluation",
+        width: 1318,
+        height: 797,
       },
       {
         src: "/projects/likAI/likai-milestones.png",
         caption: "Milestones — progress tracking",
+        width: 925,
+        height: 725,
       },
     ],
     caseStudy: {
@@ -125,27 +136,39 @@ export const projects: Project[] = [
     cover: {
       src: "/projects/chartlink/admin-dashboard.png",
       caption: "Admin dashboard — system overview",
+      width: 1869,
+      height: 887,
     },
     images: [
       {
         src: "/projects/chartlink/nurse-dashboard.png",
         caption: "Nurse dashboard — patient management",
+        width: 1913,
+        height: 920,
       },
       {
         src: "/projects/chartlink/doctor-dashboard.png",
         caption: "Doctor dashboard — main interface",
+        width: 1869,
+        height: 887,
       },
       {
         src: "/projects/chartlink/doctor-patientRecord-patientInfo.png",
         caption: "Doctor — patient information record",
+        width: 1850,
+        height: 1115,
       },
       {
         src: "/projects/chartlink/medtech-labRequest.png",
         caption: "Medical technologist — lab requests queue",
+        width: 1918,
+        height: 868,
       },
       {
         src: "/projects/chartlink/pharmacist-inventory.png",
         caption: "Pharmacist — inventory management",
+        width: 1917,
+        height: 871,
       },
     ],
     caseStudy: {
@@ -197,27 +220,39 @@ export const projects: Project[] = [
     cover: {
       src: "/projects/silahis-publication/publication-homepage.png",
       caption: "Homepage — main landing page",
+      width: 1837,
+      height: 789,
     },
     images: [
       {
         src: "/projects/silahis-publication/publication-articles-page.png",
         caption: "Articles page — content listing",
+        width: 1842,
+        height: 796,
       },
       {
         src: "/projects/silahis-publication/publication-article-page.png",
         caption: "Article view — individual article display",
+        width: 1835,
+        height: 794,
       },
       {
         src: "/projects/silahis-publication/publication-palakasan-articles.png",
         caption: "Palakasan coverage — special event articles",
+        width: 1835,
+        height: 789,
       },
       {
         src: "/projects/silahis-publication/publication-palakasan-medal-count.png",
         caption: "Palakasan medal count — live event tracker",
+        width: 1844,
+        height: 794,
       },
       {
         src: "/projects/silahis-publication/publication-login-publishers.png",
         caption: "Publisher login — content management access",
+        width: 1856,
+        height: 872,
       },
     ],
     caseStudy: {

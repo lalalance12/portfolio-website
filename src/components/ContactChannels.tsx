@@ -49,19 +49,16 @@ export default function ContactChannels() {
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-paper shadow-xl shadow-ink/5">
       {/* Email row with copy action */}
-      <div className="flex items-center gap-4 border-b border-hairline px-5 py-4">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b border-hairline px-5 py-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink">
           <FiMail size={17} />
         </span>
-        <a href={`mailto:${site.email}`} className="min-w-0 flex-1 transition-opacity hover:opacity-70">
-          <p className="text-sm font-semibold">Email</p>
-          <p className="truncate text-sm text-muted">{site.email}</p>
-        </a>
+        <p className="text-sm font-semibold">Email</p>
         <button
           type="button"
           onClick={copyEmail}
           aria-label={copied ? "Email copied" : "Copy email address"}
-          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold transition-all ${
             copied
               ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
               : "bg-ink text-paper hover:opacity-80"
@@ -70,6 +67,13 @@ export default function ContactChannels() {
           {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
           {copied ? "Copied!" : "Copy"}
         </button>
+        {/* Own row so the full address stays readable on narrow screens */}
+        <a
+          href={`mailto:${site.email}`}
+          className="col-span-full py-2 text-xs text-muted transition-colors [overflow-wrap:anywhere] hover:text-accent sm:col-start-2 sm:text-[13px]"
+        >
+          {site.email}
+        </a>
       </div>
 
       {CHANNELS.map(({ label, value, href, Icon }, i) => (

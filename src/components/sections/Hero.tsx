@@ -14,7 +14,7 @@ export default function Hero() {
       // Load-in: staggered line masks, then supporting copy
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from("[data-hero-line]", {
-        yPercent: 110,
+        yPercent: 130, // clears the mask, including its room for descenders
         duration: 0.9,
         stagger: 0.12,
         delay: 0.15,
@@ -88,9 +88,12 @@ export default function Hero() {
             {site.hero.eyebrow}
           </p>
 
-          <h1 className="font-display text-display font-medium">
+          <h1 className="font-display text-display font-medium lg:text-[5.5rem]">
             {site.hero.headline.map((text, i) => (
-              <span key={text} className="block overflow-hidden">
+              <span
+                key={text}
+                className="-mb-[0.22em] block overflow-hidden pb-[0.22em]"
+              >
                 <span
                   data-hero-line
                   className={`block ${
@@ -99,7 +102,7 @@ export default function Hero() {
                       : ""
                   }`}
                 >
-                  {text}
+                  {text}{" "}
                 </span>
               </span>
             ))}
@@ -115,7 +118,7 @@ export default function Hero() {
           <div data-hero-fade className="mt-12 flex flex-wrap items-center gap-4">
             <a
               href="#work"
-              className="bg-fire glow-fire rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.03] hover:brightness-105"
+              className="bg-fire glow-fire rounded-full px-7 py-3.5 text-sm font-semibold text-on-accent transition-all hover:scale-[1.03] hover:brightness-105"
             >
               View work ↓
             </a>

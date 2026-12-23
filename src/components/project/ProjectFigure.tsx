@@ -10,24 +10,21 @@ export default function ProjectFigure({
   priority?: boolean;
 }) {
   return (
-    <figure>
-      <ParallaxImage
-        strength={6}
-        className="rounded-2xl border border-hairline bg-paper-raised"
-      >
+    <ParallaxImage>
+      <figure>
         <Image
           src={image.src}
           alt={image.caption}
-          width={1600}
-          height={1000}
+          width={image.width}
+          height={image.height}
           priority={priority}
-          className="h-auto w-full"
+          className="h-auto w-full rounded-2xl border border-hairline bg-paper-raised"
           sizes="(min-width: 1024px) 896px, 100vw"
         />
-      </ParallaxImage>
-      <figcaption className="mt-3 text-sm text-muted">
-        {image.caption}
-      </figcaption>
-    </figure>
+        <figcaption className="mt-3 text-sm text-muted">
+          {image.caption}
+        </figcaption>
+      </figure>
+    </ParallaxImage>
   );
 }
