@@ -33,7 +33,7 @@ const CHANNELS = [
   },
 ];
 
-/** How long the button says "Copied" */
+/** How long the row says "Email copied" */
 const COPIED_MS = 5000;
 
 const [emailName, emailDomain] = site.email.split("@");
@@ -56,39 +56,35 @@ export default function ContactChannels() {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-paper shadow-xl shadow-ink/5">
-      {/* Same shape as the rows below: label over value. The address takes the
-          full width under the label, so it fits next to the copy button. */}
-      <div className="flex items-center gap-4 border-b border-hairline px-5 py-4">
+      {/* Same shape as the rows below, with a copy icon in place of the arrow */}
+      <div className="flex items-center gap-3 border-b border-hairline px-4 py-4 sm:px-5">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink">
           <FiMail size={17} />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-sm font-semibold">Email</p>
-            {/* The ::before makes the tap area larger than the text */}
-            <button
-              type="button"
-              onClick={copyEmail}
-              aria-label="Copy email address"
-              className={`relative flex shrink-0 items-center gap-1.5 text-sm font-medium transition-opacity before:absolute before:-inset-x-3 before:-bottom-1.5 before:-top-4 ${
-                copied ? "" : "hover:opacity-60"
-              }`}
-            >
-              {copied ? <FiCheck size={15} /> : <FiCopy size={15} />}
-              {copied ? "Copied" : "Copy"}
-            </button>
-          </div>
+          <p role="status" className="text-sm font-semibold">
+            {copied ? "Email copied" : "Email"}
+          </p>
           <a
             href={`mailto:${site.email}`}
-            className="block text-sm text-muted transition-colors hover:text-ink"
+            className="block text-[0.8125rem] leading-5 tracking-[-0.015em] text-muted transition-colors [overflow-wrap:anywhere] hover:text-ink"
           >
             {emailName}
             <wbr />@{emailDomain}
           </a>
-          <span role="status" className="sr-only">
-            {copied ? "Email address copied" : ""}
-          </span>
         </div>
+        {/* The ::before makes the tap area larger than the icon */}
+        <button
+          type="button"
+          onClick={copyEmail}
+          aria-label="Copy email address"
+          title="Copy email address"
+          className={`relative shrink-0 transition-colors before:absolute before:-inset-3.5 ${
+            copied ? "text-ink" : "text-ink/60 hover:text-ink"
+          }`}
+        >
+          {copied ? <FiCheck size={17} /> : <FiCopy size={17} />}
+        </button>
       </div>
 
       {CHANNELS.map(({ label, value, href, Icon }, i) => (
@@ -97,7 +93,7 @@ export default function ContactChannels() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-ink/5 ${
+          className={`group flex items-center gap-3 px-4 py-4 transition-colors sm:px-5 hover:bg-ink/5 ${
             i < CHANNELS.length - 1 ? "border-b border-hairline" : ""
           }`}
         >
@@ -106,7 +102,7 @@ export default function ContactChannels() {
           </span>
           <span className="min-w-0 flex-1">
             <p className="text-sm font-semibold">{label}</p>
-            <p className="truncate text-sm text-muted">{value}</p>
+            <p className="truncate text-[0.8125rem] leading-5 text-muted">{value}</p>
           </span>
           <FiArrowUpRight
             size={17}

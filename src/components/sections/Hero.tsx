@@ -133,7 +133,7 @@ export default function Hero() {
             className="group inline-flex h-13 items-center gap-3 rounded-full bg-ink pl-5 pr-2 sm:gap-3.5 sm:pl-6 text-sm font-semibold text-paper transition-[background-color,transform] duration-200 ease-out hover:bg-ink/88 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
           >
             View work
-            <span className="grid size-9 place-items-center rounded-full bg-accent-base text-on-accent">
+            <span className="grid size-9 place-items-center rounded-full bg-accent-base text-white">
               <FiArrowDown
                 aria-hidden
                 className="size-4 stroke-[2.5] transition-transform duration-200 ease-out group-hover:translate-y-0.5"
