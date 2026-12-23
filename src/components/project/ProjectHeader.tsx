@@ -37,38 +37,40 @@ export default function ProjectHeader({ project }: { project: Project }) {
           </dt>
           <dd className="mt-2 text-sm">{project.stack.join(", ")}</dd>
         </div>
-        <div>
-          <dt className="text-eyebrow font-medium uppercase text-muted">
-            Links
-          </dt>
-          <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium transition-colors hover:text-accent"
-              >
-                Live <span aria-hidden>↗</span>
-              </a>
-            )}
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium transition-colors hover:text-accent"
-              >
-                GitHub <span aria-hidden>↗</span>
-              </a>
-            )}
-            {project.isPrivate && (
-              <span className="text-muted">
-                {hasLinks ? "Source private" : "Private client project"}
-              </span>
-            )}
-          </dd>
-        </div>
+        {(hasLinks || project.isPrivate) && (
+          <div>
+            <dt className="text-eyebrow font-medium uppercase text-muted">
+              Links
+            </dt>
+            <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {project.links.live && (
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium transition-colors hover:text-accent"
+                >
+                  Live <span aria-hidden>↗</span>
+                </a>
+              )}
+              {project.links.github && (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium transition-colors hover:text-accent"
+                >
+                  GitHub <span aria-hidden>↗</span>
+                </a>
+              )}
+              {project.isPrivate && (
+                <span className="text-muted">
+                  {hasLinks ? "Source private" : "Private client project"}
+                </span>
+              )}
+            </dd>
+          </div>
+        )}
       </dl>
     </header>
   );

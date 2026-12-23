@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ParallaxImage from "@/components/ParallaxImage";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { featuredProjects } from "@/data/projects";
 
@@ -113,7 +112,7 @@ export default function FeaturedStack() {
               <p className="mt-6">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="text-sm font-medium transition-colors hover:text-accent"
+                  className="-my-3 inline-block py-3 text-sm font-medium transition-colors hover:text-accent"
                 >
                   View project{" "}
                   <span
@@ -136,16 +135,16 @@ export default function FeaturedStack() {
               }`}
             >
               {project.cover ? (
-                <ParallaxImage className="rounded-2xl border border-hairline bg-surface">
+                <div className="overflow-hidden rounded-2xl border border-hairline bg-surface">
                   <Image
                     src={project.cover.src}
                     alt={project.cover.caption}
-                    width={1280}
-                    height={800}
-                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    width={project.cover.width}
+                    height={project.cover.height}
+                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(min-width: 1024px) 560px, 100vw"
                   />
-                </ParallaxImage>
+                </div>
               ) : (
                 // Empty state for projects without screenshots: a typographic
                 // panel with the project's ghost initial and discipline.

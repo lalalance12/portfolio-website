@@ -11,13 +11,15 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-5xl px-6 md:px-8">
+    <>
       <Hero />
-      <About />
-      <Marquee>Selected Work</Marquee>
-      <Work />
-      <Marquee direction="right">Let&apos;s work together</Marquee>
-      <Contact />
-    </div>
+      <div className="mx-auto max-w-5xl px-6 md:px-8">
+        <About />
+        <Marquee>Selected Work</Marquee>
+        <Work />
+        <Marquee direction="right">Let&apos;s work together</Marquee>
+        <Contact />
+      </div>
+    </>
   );
 }

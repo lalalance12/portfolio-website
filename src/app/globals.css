@@ -88,11 +88,6 @@ body {
   color: var(--on-accent);
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
 @keyframes blink {
   50% {
     opacity: 0;

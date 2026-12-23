@@ -6,16 +6,16 @@ import { gsap, useGSAP } from "@/lib/gsap";
 type ParallaxImageProps = {
   children: React.ReactNode;
   className?: string;
-  /** How far the inner image travels, in percent of its height */
+  /** How far the content drifts each way, in pixels */
   strength?: number;
 };
 
-// Wrap an <Image> (rendered slightly oversized) so it drifts inside its
-// clipped frame as the page scrolls.
+// Drifts its content gently against the scroll. The whole frame moves, so
+// the image inside is never zoomed or cropped.
 export default function ParallaxImage({
   children,
   className,
-  strength = 10,
+  strength = 12,
 }: ParallaxImageProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -24,9 +24,9 @@ export default function ParallaxImage({
     () => {
       gsap.fromTo(
         innerRef.current,
-        { yPercent: -strength },
+        { y: strength },
         {
-          yPercent: strength,
+          y: -strength,
           ease: "none",
           scrollTrigger: {
             trigger: frameRef.current,
@@ -41,8 +41,8 @@ export default function ParallaxImage({
   );
 
   return (
-    <div ref={frameRef} className={`overflow-hidden ${className ?? ""}`}>
-      <div ref={innerRef} className="scale-[1.15] will-change-transform">
+    <div ref={frameRef} className={className}>
+      <div ref={innerRef} className="will-change-transform">
         {children}
       </div>
     </div>

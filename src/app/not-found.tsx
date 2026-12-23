@@ -22,7 +22,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="bg-fire glow-fire mt-10 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.03] hover:brightness-105"
+        className="bg-fire glow-fire mt-10 rounded-full px-7 py-3.5 text-sm font-semibold text-on-accent transition-all hover:scale-[1.03] hover:brightness-105"
       >
         ← Back home
       </Link>

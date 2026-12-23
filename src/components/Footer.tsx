@@ -8,7 +8,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.shortName}
         </p>
         <p>{site.location}</p>
-        <a href="#top" className="transition-colors hover:text-accent-base">
+        <a href="#top" className="py-3 transition-colors hover:text-accent-base">
           Back to top ↑
         </a>
       </div>

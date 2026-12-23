@@ -1,6 +1,9 @@
 export type ProjectImage = {
   src: string;
   caption: string;
+  /** Intrinsic pixel size, so the layout reserves the right space */
+  width: number;
+  height: number;
 };
 
 export type CaseStudySection = {
@@ -35,6 +38,218 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "yahshua-one",
+    title: "YAHSHUA One Payroll",
+    oneLiner:
+      "Payroll software for Filipino businesses. It covers attendance, leave, approvals, pay runs, payslips, and government reports.",
+    year: "2026",
+    discipline: "Payroll",
+    featured: true,
+    role: "Software Engineer",
+    highlight: "Current role",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Resend",
+      "Docker",
+      "Jenkins",
+      "Playwright",
+      "Vitest",
+    ],
+    links: {
+      live: "https://www.yahshua.one/payroll",
+    },
+    isPrivate: true,
+    cover: {
+      src: "/projects/yahshua-one/payroll.webp",
+      caption: "Public payroll product page",
+      width: 1800,
+      height: 950,
+    },
+    caseStudy: {
+      intro:
+        "YAHSHUA One Payroll is made by The ABBA Initiative for companies in the Philippines. I joined in April 2026 and work full time on two parts of it: the payroll app, and the host app that handles sign-in, companies, and billing.",
+      sections: [
+        {
+          heading: "Situation",
+          body: "Payroll depends on everything that happens before payday: who clocked in, where, which leave was approved, and which overtime counts. Those records have to be right, and employees need an easy way to file and follow their requests.",
+        },
+        {
+          heading: "Task",
+          body: "I work across the Django API and the Next.js interface, mostly on requests and approvals, attendance, and leave. I also handle payroll deployments and fix bugs in both the current platform and the older payroll system.",
+        },
+        {
+          heading: "Action",
+          items: [
+            "Built geofenced attendance: admins draw work zones on a map, clock-ins carry a location, and punches outside a zone are flagged or blocked for review",
+            "Extended the approval engine for leave, overtime, holiday work, and daily logs with approvers by role, department-head routing, reminders, and batch approval",
+            "Contributed to leave credits, including how they build up over time and how pending requests hold them",
+            "Handle payroll deployments with Jenkins",
+            "Wrote unit and browser tests alongside the features, because a payroll mistake reaches someone's salary",
+          ],
+        },
+        {
+          heading: "Result",
+          items: [
+            "Live, with payroll and host working as one app",
+            "Companies can check where a clock-in happened, not only when",
+            "Requests go to the right approver on their own",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "chefmdrx",
+    title: "The Healthy Project",
+    oneLiner:
+      "An online nutrition consultation platform by Chef MD. Clients take an assessment, book a video call with a registered nutritionist-dietitian, and get a meal plan built for them.",
+    year: "2026",
+    discipline: "Health",
+    featured: true,
+    role: "Software Engineer, team of five",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL",
+      "Redis",
+      "Resend",
+      "Docker",
+      "Railway",
+      "Jest",
+    ],
+    links: {
+      live: "https://www.chefmdrx.com/",
+    },
+    isPrivate: true,
+    cover: {
+      src: "/projects/chefmdrx/home.webp",
+      caption: "Public home page",
+      width: 1800,
+      height: 950,
+    },
+    images: [
+      {
+        src: "/projects/chefmdrx/how-it-works.webp",
+        caption: "How a client goes from assessment to meal plan",
+        width: 1800,
+        height: 950,
+      },
+      {
+        src: "/projects/chefmdrx/rnd-application.webp",
+        caption: "Application form for nutritionist-dietitians",
+        width: 1800,
+        height: 950,
+      },
+    ],
+    caseStudy: {
+      intro:
+        "The Healthy Project by Chef MD connects clients with registered nutritionist-dietitians, or RNDs. I worked on it as a freelance engineer in a team of five.",
+      sections: [
+        {
+          heading: "Situation",
+          body: "Nutrition care runs on follow-through. An RND needs to see what a client eats between consultations, meet them online, and hand over a plan that has been checked. The platform had to serve clients, RNDs, auditors, admins, and kitchen staff, each with their own dashboard.",
+        },
+        {
+          heading: "Task",
+          body: "I worked across the web app and the API. My main areas were the client food diary, online consultations, and the way new RNDs join the platform.",
+        },
+        {
+          heading: "Action",
+          items: [
+            "Built the food diary that lets an RND follow the daily intake of the clients they consult with",
+            "Connected bookings to Google Meet, so a call link is created, moved, or removed when the booking changes, and a Google outage never blocks a booking",
+            "Built the RND application flow: document upload, an admin review queue, and an emailed invitation once accepted",
+            "Made invitations reliable by creating the account and queueing the email together, then retrying failed sends",
+            "Added license expiry reminders and renewals for RNDs",
+          ],
+        },
+        {
+          heading: "Result",
+          items: [
+            "Live at chefmdrx.com",
+            "RNDs can apply, get reviewed, and be invited without leaving the platform",
+            "Clients and RNDs meet through a link tied to their booking",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "trip-plan-ai",
+    title: "Trip Plan AI",
+    oneLiner:
+      "A shared trip board for small groups of friends. People add ideas and votes, AI drafts the itinerary, and the organizer approves every change.",
+    year: "2026",
+    discipline: "AI · Travel",
+    featured: true,
+    role: "Contributor, shared trip page",
+    stack: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "BullMQ",
+      "Redis",
+      "AI SDK",
+      "Docker",
+      "Vitest",
+    ],
+    links: {},
+    isPrivate: true,
+    cover: {
+      src: "/projects/trip-plan-ai/overview.webp",
+      caption: "Trip Plan AI",
+      width: 1200,
+      height: 630,
+    },
+    caseStudy: {
+      intro:
+        "Trip Plan AI turns a group chat full of ideas into one trip everyone can follow. It is a team project, and my part was the shared trip page people open while they travel.",
+      sections: [
+        {
+          heading: "Situation",
+          body: "Planning a trip with friends usually ends in a long chat where nobody can find the latest plan. The team built a board where friends add preferences and votes, AI proposes an itinerary, and the organizer approves it. Once the trip starts, people need something different: what is next, and how to get there.",
+        },
+        {
+          heading: "Task",
+          body: "Make the shared trip page useful on a phone in the middle of a trip, not only while planning.",
+        },
+        {
+          heading: "Action",
+          items: [
+            "Reordered the page tabs to match the phase of the trip, so the most useful one comes first",
+            "Folded past days away and marked each stop as Done, Now, or Up next",
+            "Added directions buttons for Google Maps and Apple Maps",
+            "Made the tab strips swipeable on phones",
+            "Built an export that turns a trip into an Instagram story, with four color styles",
+            "Covered the directions and trip-time logic with tests",
+          ],
+        },
+        {
+          heading: "Result",
+          items: [
+            "The feature was merged into the main product",
+            "The same live stop status also appears in the signed-in itinerary",
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "likai",
     title: "LikAI",
     oneLiner:
@@ -55,26 +270,32 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     links: {
-      github: "https://github.com/Web3-Iligan/LikAI",
-      live: "https://s7zgf-2iaaa-aaaad-qhoyq-cai.icp0.io/",
     },
     highlight: "WCHL25 Global Finalist",
     cover: {
       src: "/projects/likAI/likai-intro.png",
       caption: "LikAI platform overview",
+      width: 1607,
+      height: 832,
     },
     images: [
       {
         src: "/projects/likAI/likai-chatbot.png",
         caption: "AI chatbot — farmer assistance interface",
+        width: 1337,
+        height: 785,
       },
       {
         src: "/projects/likAI/likai-farm-assessment.png",
         caption: "Farm assessment — compliance evaluation",
+        width: 1318,
+        height: 797,
       },
       {
         src: "/projects/likAI/likai-milestones.png",
         caption: "Milestones — progress tracking",
+        width: 925,
+        height: 725,
       },
     ],
     caseStudy: {
@@ -102,8 +323,8 @@ export const projects: Project[] = [
         {
           heading: "Result",
           items: [
-            "Advanced to the WCHL 2025 Global Finale — top 30% of teams worldwide",
-            "Live deployment on the Internet Computer Protocol",
+            "Reached the WCHL 2025 Global Finale, in the top 50 of about 1,550 submissions",
+            "Deployed on the Internet Computer Protocol",
             "A working AI coaching pipeline from onboarding to daily farmer guidance",
           ],
         },
@@ -125,27 +346,39 @@ export const projects: Project[] = [
     cover: {
       src: "/projects/chartlink/admin-dashboard.png",
       caption: "Admin dashboard — system overview",
+      width: 1869,
+      height: 887,
     },
     images: [
       {
         src: "/projects/chartlink/nurse-dashboard.png",
         caption: "Nurse dashboard — patient management",
+        width: 1913,
+        height: 920,
       },
       {
         src: "/projects/chartlink/doctor-dashboard.png",
         caption: "Doctor dashboard — main interface",
+        width: 1869,
+        height: 887,
       },
       {
         src: "/projects/chartlink/doctor-patientRecord-patientInfo.png",
         caption: "Doctor — patient information record",
+        width: 1850,
+        height: 1115,
       },
       {
         src: "/projects/chartlink/medtech-labRequest.png",
         caption: "Medical technologist — lab requests queue",
+        width: 1918,
+        height: 868,
       },
       {
         src: "/projects/chartlink/pharmacist-inventory.png",
         caption: "Pharmacist — inventory management",
+        width: 1917,
+        height: 871,
       },
     ],
     caseStudy: {
@@ -189,35 +422,45 @@ export const projects: Project[] = [
     discipline: "Web Platform",
     featured: true,
     role: "Full-Stack Developer",
-    stack: ["React", "Laravel", "AWS EC2", "S3", "Route 53", "MySQL"],
-    links: {
-      live: "https://thesilahispublication.com",
-    },
+    stack: ["React", "TypeScript", "Laravel", "AWS EC2", "S3", "Route 53", "MySQL"],
+    links: {},
     isPrivate: true,
     cover: {
       src: "/projects/silahis-publication/publication-homepage.png",
       caption: "Homepage — main landing page",
+      width: 1837,
+      height: 789,
     },
     images: [
       {
         src: "/projects/silahis-publication/publication-articles-page.png",
         caption: "Articles page — content listing",
+        width: 1842,
+        height: 796,
       },
       {
         src: "/projects/silahis-publication/publication-article-page.png",
         caption: "Article view — individual article display",
+        width: 1835,
+        height: 794,
       },
       {
         src: "/projects/silahis-publication/publication-palakasan-articles.png",
         caption: "Palakasan coverage — special event articles",
+        width: 1835,
+        height: 789,
       },
       {
         src: "/projects/silahis-publication/publication-palakasan-medal-count.png",
         caption: "Palakasan medal count — live event tracker",
+        width: 1844,
+        height: 794,
       },
       {
         src: "/projects/silahis-publication/publication-login-publishers.png",
         caption: "Publisher login — content management access",
+        width: 1856,
+        height: 872,
       },
     ],
     caseStudy: {
@@ -247,7 +490,7 @@ export const projects: Project[] = [
           items: [
             "The publication's first standalone website — articles readable by anyone, no social login required",
             "Roughly 50% less manual maintenance than the old scattered publishing process",
-            "Real-time article publishing, live in production at thesilahispublication.com",
+            "Real-time article publishing, run in production on AWS",
             "An owned platform the organization can configure and grow as it pleases",
           ],
         },
@@ -301,13 +544,86 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "emberspace",
+    title: "Emberspace",
+    oneLiner:
+      "A status board that replaces the daily standup. Everyone posts what they are working on, and each status fades as it gets old, so you can see at a glance what is current.",
+    year: "2026",
+    discipline: "Team tools",
+    featured: true,
+    highlight: "Side project",
+    role: "Design and development",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Neon",
+      "Better Auth",
+      "Resend",
+      "Vercel",
+      "Vitest",
+      "Playwright",
+    ],
+    links: {
+      live: "https://emberspace.xerxeslompon.com",
+      github: "https://github.com/lalalance12/emberspace",
+    },
+    cover: {
+      src: "/projects/emberspace/board.webp",
+      caption: "Emberspace team board with demo data",
+      width: 1440,
+      height: 800,
+    },
+    images: [
+      {
+        src: "/projects/emberspace/home.webp",
+        caption: "Home page",
+        width: 1800,
+        height: 950,
+      },
+    ],
+    caseStudy: {
+      intro:
+        "Emberspace is my own project. It is a shared board that shows what a team is working on, without a meeting and without another chat app.",
+      sections: [
+        {
+          heading: "Situation",
+          body: "Standups go out of date within an hour, and status messages get lost in chat. I wanted one screen that answers two questions: what is everyone doing, and is that still true?",
+        },
+        {
+          heading: "Task",
+          body: "Design and build the whole product: the interface, the database, sign-in, and deployment.",
+        },
+        {
+          heading: "Action",
+          items: [
+            "Designed statuses that glow when new and fade to ash as they age, so old news looks old",
+            "Put the access rules in PostgreSQL with row-level security, so the database itself decides who can read or change a status",
+            "Moved the app from Supabase to Neon and replaced live subscriptions with short polling that stops when the tab is hidden",
+            "Built nudges that point people to the chat tool they already use",
+            "Tested the fading rules, the board, and the sign-in flow with Vitest and Playwright",
+          ],
+        },
+        {
+          heading: "Result",
+          items: [
+            "Live at emberspace.xerxeslompon.com",
+            "Database changes are applied automatically when they reach the main branch",
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "baltacars-ph",
     title: "BaltaCars PH",
     oneLiner:
       "A pre-owned vehicle dealership platform for Philippine car buyers — browsable inventory with smart filters, side-by-side vehicle comparison, test-drive scheduling, and reservations.",
     year: "2025",
     discipline: "Web Platform",
-    featured: true,
+    featured: false,
     role: "Full-Stack Developer",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     links: {
@@ -355,7 +671,7 @@ export const projects: Project[] = [
     year: "2024",
     discipline: "Healthcare",
     featured: false,
-    stack: ["React", "Node.js", "MongoDB", "Express"],
+    stack: ["Python", "Flask", "MySQL", "JavaScript"],
     links: {
       github: "https://github.com/lalalance12/clinical-management-system",
     },
@@ -423,7 +739,7 @@ export const projects: Project[] = [
     year: "2024",
     discipline: "Computer Vision",
     featured: false,
-    stack: ["C++", "MPI", "OpenCV", "Parallel Computing"],
+    stack: ["Python", "MPI", "OpenCV", "Parallel Computing"],
     links: {
       github: "https://github.com/lalalance12/multiplexing-videos",
     },
@@ -432,6 +748,8 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((p) => p.featured);
 export const archiveProjects = projects.filter((p) => !p.featured);
+/** Every project with its own /projects/<slug> page, featured or not */
+export const caseStudyProjects = projects.filter((p) => p.caseStudy);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FiMail,
   FiLinkedin,
@@ -33,14 +33,22 @@ const CHANNELS = [
   },
 ];
 
+/** How long the row says "Email copied" */
+const COPIED_MS = 5000;
+
+const [emailName, emailDomain] = site.email.split("@");
+
 export default function ContactChannels() {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
     } catch {
       // Clipboard unavailable — mailto link below still works
     }
@@ -48,27 +56,34 @@ export default function ContactChannels() {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-paper shadow-xl shadow-ink/5">
-      {/* Email row with copy action */}
-      <div className="flex items-center gap-4 border-b border-hairline px-5 py-4">
+      {/* Same shape as the rows below, with a copy icon in place of the arrow */}
+      <div className="flex items-center gap-3 border-b border-hairline px-4 py-4 sm:px-5">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink">
           <FiMail size={17} />
         </span>
-        <a href={`mailto:${site.email}`} className="min-w-0 flex-1 transition-opacity hover:opacity-70">
-          <p className="text-sm font-semibold">Email</p>
-          <p className="truncate text-sm text-muted">{site.email}</p>
-        </a>
+        <div className="min-w-0 flex-1">
+          <p role="status" className="text-sm font-semibold">
+            {copied ? "Email copied" : "Email"}
+          </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="block text-[0.8125rem] leading-5 tracking-[-0.015em] text-muted transition-colors [overflow-wrap:anywhere] hover:text-ink"
+          >
+            {emailName}
+            <wbr />@{emailDomain}
+          </a>
+        </div>
+        {/* The ::before makes the tap area larger than the icon */}
         <button
           type="button"
           onClick={copyEmail}
-          aria-label={copied ? "Email copied" : "Copy email address"}
-          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
-            copied
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-              : "bg-ink text-paper hover:opacity-80"
+          aria-label="Copy email address"
+          title="Copy email address"
+          className={`relative shrink-0 transition-colors before:absolute before:-inset-3.5 ${
+            copied ? "text-ink" : "text-ink/60 hover:text-ink"
           }`}
         >
-          {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
-          {copied ? "Copied!" : "Copy"}
+          {copied ? <FiCheck size={17} /> : <FiCopy size={17} />}
         </button>
       </div>
 
@@ -78,7 +93,7 @@ export default function ContactChannels() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-ink/5 ${
+          className={`group flex items-center gap-3 px-4 py-4 transition-colors sm:px-5 hover:bg-ink/5 ${
             i < CHANNELS.length - 1 ? "border-b border-hairline" : ""
           }`}
         >
@@ -87,7 +102,7 @@ export default function ContactChannels() {
           </span>
           <span className="min-w-0 flex-1">
             <p className="text-sm font-semibold">{label}</p>
-            <p className="truncate text-sm text-muted">{value}</p>
+            <p className="truncate text-[0.8125rem] leading-5 text-muted">{value}</p>
           </span>
           <FiArrowUpRight
             size={17}

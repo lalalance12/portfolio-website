@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { featuredProjects } from "@/data/projects";
+import { caseStudyProjects } from "@/data/projects";
 
 export default function ProjectPagination({ slug }: { slug: string }) {
-  const index = featuredProjects.findIndex((p) => p.slug === slug);
-  const count = featuredProjects.length;
-  const prev = featuredProjects[(index - 1 + count) % count];
-  const next = featuredProjects[(index + 1) % count];
+  const index = caseStudyProjects.findIndex((p) => p.slug === slug);
+  const count = caseStudyProjects.length;
+  const prev = caseStudyProjects[(index - 1 + count) % count];
+  const next = caseStudyProjects[(index + 1) % count];
 
   return (
     <nav

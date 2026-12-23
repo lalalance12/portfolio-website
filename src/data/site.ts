@@ -5,7 +5,7 @@ export const site = {
   role: "Software Engineer",
   location: "Cagayan de Oro City, Philippines",
   email: "lompon.xerxeslancelaurenz@gmail.com",
-  url: "https://xerxeslompon.vercel.app",
+  url: "https://www.xerxeslompon.com",
   resume: "/Xerxes_Lompon_SoftwareEngineer.pdf",
   socials: {
     github: "https://github.com/lalalance12",
@@ -13,23 +13,22 @@ export const site = {
   },
   availability: "Available for work",
   hero: {
-    eyebrow: "Software Engineer — Cagayan de Oro, PH",
     headline: ["Building useful", "software,", "end to end."],
     intro:
-      "I craft full-stack web and AI products that serve real users — recently an AWS-hosted publication platform, a healthcare workflow system, and an AI compliance platform built with React, Next.js, Laravel, and Supabase.",
+      "I build web products from the database to the deployment. Right now I work on YAHSHUA One Payroll, used by businesses in the Philippines.",
   },
   stats: [
-    { value: 6, label: "Projects shipped end to end" },
-    { value: 3, label: "Organizations delivered for" },
-    { value: 30, prefix: "Top ", suffix: "%", label: "WCHL 2025 Global Finale, worldwide" },
+    { value: 3, suffix: "+", label: "Years building production software" },
+    { value: 7, label: "Teams and clients worked with" },
+    { value: 50, prefix: "Top ", label: "Of about 1,550 entries, WCHL 2025 Global Finale" },
   ],
   about: {
     kicker:
-      "Adaptable, driven, and focused on code that creates meaningful impact.",
+      "Full-stack software engineer, from the first database table to the final deployment.",
     paragraphs: [
-      "I'm an adaptable and driven Software Engineer and BS Computer Science graduate from Mindanao State University – Iligan Institute of Technology (MSU-IIT). I specialize in building scalable, efficient, and user-centric web applications and systems.",
-      "With hands-on experience across the full stack, I've delivered real-world projects using technologies like React, Next.js, Laravel, Supabase, PostgreSQL, and AWS. Whether it's deploying cloud-native publication platforms, building healthcare systems that streamline clinical workflows, or creating AI-powered tools for agricultural compliance, I believe in writing code that creates meaningful impact.",
-      "What sets me apart is my adaptability, rapid learning, grit, and balanced focus on both aesthetics and performance. I thrive in both team environments and solo development, always eager to take on new challenges and exciting opportunities.",
+      "At The ABBA Initiative, I build features for YAHSHUA One Payroll and its host app, and I handle payroll deployments with Jenkins.",
+      "Before that, I built a clinic system used by five kinds of staff, a publishing platform for a student newspaper, and parts of an online nutrition service.",
+      "I work mostly in TypeScript and Python. I take a feature from planning through release, test it, and fix what comes up after.",
     ],
   },
 } as const;
